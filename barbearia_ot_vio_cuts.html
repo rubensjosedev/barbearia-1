@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Otávio Cuts | O Melhor Corte do Guarujá</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#d97706', // Amber-600 for a gold-like accent
+                            hover: '#b45309',
+                            light: '#f59e0b'
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#171717',
+                            700: '#262626'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.7)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for extra polish */
+        .glass-effect {
+            background: rgba(23, 23, 23, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #fcd34d, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Mobile menu transition */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 300px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-300 font-sans antialiased selection:bg-brand selection:text-white">
+
+    <!-- Navbar -->
+    <header class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-scissors text-brand text-2xl"></i>
+                    <span class="font-display font-bold text-2xl text-white tracking-wider uppercase">Otávio Cuts</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#sobre" class="text-gray-300 hover:text-brand transition-colors text-sm font-medium uppercase tracking-wide">Sobre</a>
+                    <a href="#servicos" class="text-gray-300 hover:text-brand transition-colors text-sm font-medium uppercase tracking-wide">Serviços</a>
+                    <a href="#avaliacoes" class="text-gray-300 hover:text-brand transition-colors text-sm font-medium uppercase tracking-wide">Avaliações</a>
+                    <a href="#local" class="text-gray-300 hover:text-brand transition-colors text-sm font-medium uppercase tracking-wide">Local</a>
+                    <a href="#agendar" class="bg-brand hover:bg-brand-hover text-white px-6 py-2.5 rounded-md font-semibold transition-all transform hover:scale-105 shadow-[0_0_15px_rgba(217,119,6,0.4)] flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Agendar
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="md:hidden glass-effect border-t border-gray-800">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#sobre" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-white hover:bg-dark-800 rounded-md">Sobre</a>
+                <a href="#servicos" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-white hover:bg-dark-800 rounded-md">Serviços</a>
+                <a href="#avaliacoes" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-white hover:bg-dark-800 rounded-md">Avaliações</a>
+                <a href="#local" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-white hover:bg-dark-800 rounded-md">Local</a>
+                <a href="#agendar" class="block px-3 py-3 mt-4 text-center text-base font-bold text-white bg-brand rounded-md flex justify-center items-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> Agendar Horário
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-hero-pattern bg-cover bg-center bg-no-repeat min-h-screen flex items-center justify-center pt-20">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-dark-900"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Social Proof Badge -->
+            <div class="inline-flex items-center gap-2 bg-dark-800/80 backdrop-blur-sm border border-gray-700 rounded-full px-4 py-2 mb-8 shadow-lg">
+                <div class="flex text-brand text-sm">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <span class="text-gray-200 text-sm font-medium">5.0 no Google (15 Avaliações)</span>
+            </div>
+            
+            <h1 class="font-display text-5xl md:text-7xl font-bold text-white mb-6 leading-tight uppercase tracking-wide">
+                Eleve seu estilo a um <br class="hidden md:block"/> <span class="text-gradient">Novo Patamar</span>
+            </h1>
+            
+            <p class="mt-4 text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-light">
+                O melhor corte do Guarujá. Profissionalismo, ambiente acolhedor e atenção máxima aos detalhes para garantir que você saia com o visual impecável.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#agendar" class="w-full sm:w-auto bg-brand hover:bg-brand-hover text-white px-8 py-4 rounded-md font-bold text-lg transition-all transform hover:-translate-y-1 shadow-[0_10px_20px_rgba(217,119,6,0.3)] flex justify-center items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Agendar Agora
+                </a>
+                <a href="#avaliacoes" class="w-full sm:w-auto bg-transparent border border-gray-500 hover:border-white text-white px-8 py-4 rounded-md font-bold text-lg transition-all flex justify-center items-center">
+                    Ver Avaliações
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Informações e Diferenciais -->
+    <section id="sobre" class="py-20 bg-dark-900 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-6 uppercase">Sobre a <span class="text-brand">Otávio Cuts</span></h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed text-lg">
+                        Localizada no coração da Vila Santa Rosa, em Guarujá, a Barbearia Otávio Cuts não é apenas um lugar para cortar o cabelo, é uma experiência. Nossa missão é oferecer um serviço de excelência, onde cada cliente é tratado com exclusividade.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-lg">
+                        Do corte clássico ao degradê mais moderno, da barba tradicional à barboterapia, o Otávio entrega seu melhor para que o corte saia exatamente do jeito que você pede.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="border-l-2 border-brand pl-4">
+                            <h4 class="text-white font-bold text-xl mb-1">Nota 10</h4>
+                            <p class="text-sm text-gray-500">Atendimento elogiado</p>
+                        </div>
+                        <div class="border-l-2 border-brand pl-4">
+                            <h4 class="text-white font-bold text-xl mb-1">Profissional</h4>
+                            <p class="text-sm text-gray-500">Técnicas atualizadas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-0 bg-brand/20 blur-3xl rounded-full"></div>
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Barbeiro trabalhando" class="relative z-10 rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-500 border border-gray-800">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-20 bg-dark-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand font-semibold tracking-wider uppercase text-sm">O que oferecemos</span>
+                <h2 class="font-display text-3xl md:text-5xl font-bold text-white mt-2 uppercase">Nossos <span class="text-brand">Serviços</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-dark-900 border border-gray-800 p-8 rounded-xl hover:border-brand transition-colors group">
+                    <div class="w-14 h-14 bg-dark-800 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand transition-colors">
+                        <i class="fa-solid fa-scissors text-2xl text-brand group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-white mb-3">Corte Premium</h3>
+                    <p class="text-gray-400 mb-4">Degradê perfeito, social, tesoura ou máquina. Execução impecável respeitando seu estilo e formato de rosto.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-dark-900 border border-gray-800 p-8 rounded-xl hover:border-brand transition-colors group">
+                    <div class="w-14 h-14 bg-dark-800 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand transition-colors">
+                        <i class="fa-solid fa-razor text-2xl text-brand group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-white mb-3">Barba Terapia</h3>
+                    <p class="text-gray-400 mb-4">Alinhamento perfeito com navalha, toalha quente e produtos premium para hidratar a pele e os fios.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-dark-900 border border-gray-800 p-8 rounded-xl hover:border-brand transition-colors group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brand text-white text-xs font-bold px-3 py-1 rounded-bl-lg uppercase">Mais Pedido</div>
+                    <div class="w-14 h-14 bg-dark-800 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand transition-colors">
+                        <i class="fa-solid fa-gem text-2xl text-brand group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold text-white mb-3">Combo Completo</h3>
+                    <p class="text-gray-400 mb-4">A experiência completa de transformação. Cabelo e barba alinhados para você sair com a auto-estima no topo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (Social Proof) -->
+    <section id="avaliacoes" class="py-20 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Logo" class="w-8 h-8 bg-white rounded-full p-1">
+                        <span class="text-2xl font-bold text-white">Avaliações do Google</span>
+                    </div>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white uppercase">O que nossos <span class="text-brand">clientes dizem</span></h2>
+                </div>
+                <div class="mt-6 md:mt-0 text-right">
+                    <div class="text-5xl font-display font-bold text-brand">5,0</div>
+                    <div class="flex text-brand my-2 text-lg justify-end">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-400 text-sm">Baseado em 15 avaliações</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="bg-dark-800 p-6 rounded-xl border border-gray-700 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center text-white font-bold text-xl">DC</div>
+                            <div>
+                                <h4 class="text-white font-bold">douglas Correia</h4>
+                                <p class="text-xs text-gray-400">Local Guide</p>
+                            </div>
+                        </div>
+                        <div class="flex text-brand text-xs mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic text-sm leading-relaxed">
+                            "Barbeiro excelente talentoso educado. Ótimo atendimento lugar acomhedor. Recomendo muito já me ganhou como cliente. Podem ir que serão muito bem atendidos nota 10"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-dark-800 p-6 rounded-xl border border-gray-700 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-blue-900 rounded-full flex items-center justify-center text-white font-bold text-xl">DF</div>
+                            <div>
+                                <h4 class="text-white font-bold">Davi França</h4>
+                                <p class="text-xs text-gray-400">3 avaliações</p>
+                            </div>
+                        </div>
+                        <div class="flex text-brand text-xs mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic text-sm leading-relaxed">
+                            "Ótimos cortes e muito profissionalismo."<br><br>
+                            "Brabo demais , corta muito e tem um ótimo atendimento !!"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-dark-800 p-6 rounded-xl border border-gray-700 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-green-900 rounded-full flex items-center justify-center text-white font-bold text-xl">LR</div>
+                            <div>
+                                <h4 class="text-white font-bold">Laeciio Rodrigues</h4>
+                                <p class="text-xs text-gray-400">3 avaliações</p>
+                            </div>
+                        </div>
+                        <div class="flex text-brand text-xs mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic text-sm leading-relaxed">
+                            "Ótimos profissionais Bem atenciosos no cortes e na barba. Otávio sempre dando seu melhor para o corte sair tô mesmo geito que é pedido. Vlw família sucesso 🙅🏾‍♂️😎"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & CTA -->
+    <section id="local" class="py-20 bg-dark-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-dark-900 rounded-2xl overflow-hidden border border-gray-700 shadow-2xl">
+                
+                <!-- Info Pannel -->
+                <div class="p-10 lg:p-14 flex flex-col justify-center">
+                    <h2 class="font-display text-3xl font-bold text-white mb-6 uppercase">Venha dar um <span class="text-brand">Tapa no Visual</span></h2>
+                    
+                    <ul class="space-y-6 mb-8">
+                        <li class="flex items-start gap-4">
+                            <div class="bg-dark-800 p-3 rounded-full text-brand shrink-0">
+                                <i class="fa-solid fa-location-dot text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold mb-1">Endereço</h4>
+                                <p class="text-gray-400 text-sm">Rua Antonio Miguel dos Santos, 91 - Sl 2<br>Vila Santa Rosa, Guarujá - SP<br>CEP: 11431-050</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="bg-dark-800 p-3 rounded-full text-brand shrink-0">
+                                <i class="fa-solid fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold mb-1">Horário de Funcionamento</h4>
+                                <p class="text-gray-400 text-sm">Terça a Sábado: 10:00 às 20:00</p>
+                                <span class="inline-block mt-1 text-xs font-semibold bg-green-900/50 text-green-400 px-2 py-1 rounded border border-green-800">Chegue no horário</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div id="agendar" class="mt-auto pt-6 border-t border-gray-800">
+                        <h4 class="text-white font-bold mb-4">Gostou? Não perca tempo.</h4>
+                        <!-- WhatsApp Action Button -->
+                        <button onclick="bookAppointment()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-4 px-6 rounded-lg transition-colors flex justify-center items-center gap-3 text-lg shadow-lg">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i> Agendar pelo WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visual Element / Map Placeholder -->
+                <div class="relative min-h-[400px] lg:min-h-full bg-zinc-800">
+                    <!-- Since we don't have an exact interactive map embed URL, we use a styled placeholder that looks like a map location -->
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] bg-cover bg-center opacity-40 mix-blend-overlay"></div>
+                    <div class="absolute inset-0 bg-dark-900/60 flex flex-col items-center justify-center p-8 text-center">
+                        <div class="w-20 h-20 bg-brand rounded-full flex items-center justify-center text-white shadow-[0_0_30px_rgba(217,119,6,0.5)] mb-4 animate-bounce">
+                            <i class="fa-solid fa-location-dot text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Vila Santa Rosa</h3>
+                        <p class="text-gray-300">Guarujá - SP</p>
+                        <a href="https://maps.google.com/?q=Rua+Antonio+Miguel+dos+Santos,91,Vila+Santa+Rosa,Guaruja,SP" target="_blank" class="mt-6 inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 text-white px-6 py-2 rounded-full transition-all text-sm font-medium">
+                            <i class="fa-solid fa-map"></i> Abrir no Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-scissors text-brand text-2xl"></i>
+                    <span class="font-display font-bold text-2xl text-white tracking-wider uppercase">Otávio Cuts</span>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:bg-brand hover:text-white transition-all">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:bg-brand hover:text-white transition-all">
+                        <i class="fa-brands fa-facebook-f text-lg"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-dark-800 flex items-center justify-center text-gray-400 hover:bg-brand hover:text-white transition-all">
+                        <i class="fa-brands fa-tiktok text-lg"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+                <p>&copy; <span id="year"></span> Barbearia Otávio Cuts. Todos os direitos reservados.</p>
+                <p>Guarujá, São Paulo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Set Current Year in Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-dark-900/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-gray-800');
+            } else {
+                navbar.classList.remove('bg-dark-900/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-gray-800');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('open');
+            if (menu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('open');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Function for WhatsApp booking logic
+        function bookAppointment() {
+            // Aqui você pode colocar o número real do WhatsApp da barbearia
+            // Exemplo: 5513999999999
+            const phoneNumber = "5513000000000"; 
+            const message = "Olá! Vim pelo site e gostaria de agendar um horário na Otávio Cuts.";
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Notification alternative to alert()
+            const btnEl = event.currentTarget;
+            const originalHtml = btnEl.innerHTML;
+            btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Redirecionando...';
+            
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+                btnEl.innerHTML = originalHtml;
+            }, 800);
+        }
+    </script>
+</body>
+</html>
